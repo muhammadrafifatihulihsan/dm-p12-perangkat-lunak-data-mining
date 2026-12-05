@@ -1,0 +1,139 @@
+
+Options: -F weka.filters.unsupervised.attribute.ReplaceMissingValues -W weka.classifiers.trees.J48 
+
+=== Classifier model (full training set) ===
+
+FilteredClassifier using weka.classifiers.trees.J48 -C 0.25 -M 2 on data filtered through weka.filters.unsupervised.attribute.ReplaceMissingValues 
+
+Filtered Header
+@relation titanic-weka.filters.unsupervised.attribute.ReplaceMissingValues
+
+@attribute pclass {kelas1,kelas2,kelas3}
+@attribute sex {female,male}
+@attribute age numeric
+@attribute sibsp numeric
+@attribute parch numeric
+@attribute fare numeric
+@attribute embarked {C,Q,S}
+@attribute survived {tidak,ya}
+
+@data
+
+
+Classifier Model
+J48 pruned tree
+------------------
+
+sex = female
+|   pclass = kelas1: ya (94.0/3.0)
+|   pclass = kelas2: ya (76.0/6.0)
+|   pclass = kelas3
+|   |   fare <= 23.25
+|   |   |   embarked = C
+|   |   |   |   fare <= 15.2458
+|   |   |   |   |   fare <= 13.8625: ya (6.0)
+|   |   |   |   |   fare > 13.8625: tidak (10.0/2.0)
+|   |   |   |   fare > 15.2458: ya (7.0)
+|   |   |   embarked = Q
+|   |   |   |   parch <= 0
+|   |   |   |   |   fare <= 7.65: tidak (2.0)
+|   |   |   |   |   fare > 7.65: ya (27.0/4.0)
+|   |   |   |   parch > 0: tidak (2.0)
+|   |   |   embarked = S
+|   |   |   |   parch <= 0: tidak (45.0/20.0)
+|   |   |   |   parch > 0
+|   |   |   |   |   parch <= 1
+|   |   |   |   |   |   sibsp <= 2: ya (10.0/3.0)
+|   |   |   |   |   |   sibsp > 2: tidak (2.0)
+|   |   |   |   |   parch > 1
+|   |   |   |   |   |   age <= 28: ya (4.0)
+|   |   |   |   |   |   age > 28: tidak (2.0)
+|   |   fare > 23.25: tidak (27.0/3.0)
+sex = male
+|   age <= 13
+|   |   sibsp <= 2: ya (21.0/1.0)
+|   |   sibsp > 2: tidak (16.0/1.0)
+|   age > 13
+|   |   fare <= 26.25: tidak (400.0/41.0)
+|   |   fare > 26.25
+|   |   |   pclass = kelas1
+|   |   |   |   embarked = C
+|   |   |   |   |   sibsp <= 0: tidak (32.0/11.0)
+|   |   |   |   |   sibsp > 0
+|   |   |   |   |   |   fare <= 93.5: ya (7.0/1.0)
+|   |   |   |   |   |   fare > 93.5: tidak (3.0)
+|   |   |   |   embarked = Q: tidak (1.0)
+|   |   |   |   embarked = S
+|   |   |   |   |   fare <= 36.75
+|   |   |   |   |   |   age <= 53: ya (24.0/8.0)
+|   |   |   |   |   |   age > 53: tidak (9.0/1.0)
+|   |   |   |   |   fare > 36.75: tidak (33.0/8.0)
+|   |   |   pclass = kelas2: tidak (14.0)
+|   |   |   pclass = kelas3
+|   |   |   |   sibsp <= 0: ya (7.0/2.0)
+|   |   |   |   sibsp > 0: tidak (10.0)
+
+Number of Leaves  : 	27
+
+Size of the tree : 	49
+
+
+Time taken to build model: 0.17 seconds
+
+Time taken to test model on training data: 0.01 seconds
+
+=== Error on training data ===
+
+Correctly Classified Instances         776               87.0932 %
+Incorrectly Classified Instances       115               12.9068 %
+Kappa statistic                          0.718 
+Mean absolute error                      0.2015
+Root mean squared error                  0.3175
+Relative absolute error                 42.6043 %
+Root relative squared error             65.2762 %
+Total Number of Instances              891     
+
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0,949    0,254    0,857      0,949    0,901      0,726    0,904     0,904     tidak
+                 0,746    0,051    0,901      0,746    0,816      0,726    0,904     0,869     ya
+Weighted Avg.    0,871    0,176    0,874      0,871    0,868      0,726    0,904     0,891     
+
+
+=== Confusion Matrix ===
+
+   a   b   <-- classified as
+ 521  28 |   a = tidak
+  87 255 |   b = ya
+
+Time taken to perform cross-validation: 0.08 seconds
+
+
+=== Stratified cross-validation ===
+
+Correctly Classified Instances         723               81.1448 %
+Incorrectly Classified Instances       168               18.8552 %
+Kappa statistic                          0.5835
+Mean absolute error                      0.2517
+Root mean squared error                  0.3815
+Relative absolute error                 53.2122 %
+Root relative squared error             78.4433 %
+Total Number of Instances              891     
+
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0,918    0,360    0,804      0,918    0,857      0,595    0,818     0,823     tidak
+                 0,640    0,082    0,830      0,640    0,723      0,595    0,818     0,758     ya
+Weighted Avg.    0,811    0,253    0,814      0,811    0,806      0,595    0,818     0,798     
+
+
+=== Confusion Matrix ===
+
+   a   b   <-- classified as
+ 504  45 |   a = tidak
+ 123 219 |   b = ya
+

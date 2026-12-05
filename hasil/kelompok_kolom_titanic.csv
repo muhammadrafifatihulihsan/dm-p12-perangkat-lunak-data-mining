@@ -1,0 +1,16 @@
+kolom,kelompok,alasan
+survived,label,"label yang diprediksi, tidak dipakai sebagai atribut"
+pclass,layak,"kelas tiket, tersedia sebelum kejadian"
+sex,layak,"jenis kelamin, tersedia sebelum kejadian"
+age,layak,"usia, 177 nilai hilang diisi median"
+sibsp,layak,jumlah saudara atau pasangan
+parch,layak,jumlah orang tua atau anak
+fare,layak,harga tiket
+embarked,layak,"pelabuhan keberangkatan, 2 nilai hilang"
+class,duplikat,salinan pclass dalam bentuk teks
+who,duplikat,turunan sex dan age
+adult_male,duplikat,turunan sex dan age
+deck,hilang,"688 dari 891 kosong, 77 persen"
+embark_town,duplikat,salinan embarked
+alive,bocor,label survived ditulis ulang sebagai teks
+alone,duplikat,turunan sibsp dan parch

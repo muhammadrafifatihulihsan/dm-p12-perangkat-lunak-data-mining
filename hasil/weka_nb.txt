@@ -1,0 +1,131 @@
+
+Options: -F weka.filters.unsupervised.attribute.ReplaceMissingValues -W weka.classifiers.bayes.NaiveBayes 
+
+=== Classifier model (full training set) ===
+
+FilteredClassifier using weka.classifiers.bayes.NaiveBayes  on data filtered through weka.filters.unsupervised.attribute.ReplaceMissingValues 
+
+Filtered Header
+@relation titanic-weka.filters.unsupervised.attribute.ReplaceMissingValues
+
+@attribute pclass {kelas1,kelas2,kelas3}
+@attribute sex {female,male}
+@attribute age numeric
+@attribute sibsp numeric
+@attribute parch numeric
+@attribute fare numeric
+@attribute embarked {C,Q,S}
+@attribute survived {tidak,ya}
+
+@data
+
+
+Classifier Model
+Naive Bayes Classifier
+
+                 Class
+Attribute        tidak      ya
+                (0.62)  (0.38)
+===============================
+pclass
+  kelas1           81.0   137.0
+  kelas2           98.0    88.0
+  kelas3          373.0   120.0
+  [total]         552.0   345.0
+
+sex
+  female           82.0   234.0
+  male            469.0   110.0
+  [total]         551.0   344.0
+
+age
+  mean          30.4437 28.5706
+  std. dev.     12.4495 13.7614
+  weight sum        549     342
+  precision      0.9043  0.9043
+
+sibsp
+  mean           0.6266  0.6043
+  std. dev.      1.3355  0.8431
+  weight sum        549     342
+  precision      1.3333  1.3333
+
+parch
+  mean           0.3297  0.4649
+  std. dev.      0.8224  0.7706
+  weight sum        549     342
+  precision           1       1
+
+fare
+  mean          22.1627 48.4467
+  std. dev.     31.3649 66.4605
+  weight sum        549     342
+  precision      2.0742  2.0742
+
+embarked
+  C                76.0    94.0
+  Q                48.0    31.0
+  S               428.0   220.0
+  [total]         552.0   345.0
+
+
+
+Time taken to build model: 0.16 seconds
+
+Time taken to test model on training data: 0.01 seconds
+
+=== Error on training data ===
+
+Correctly Classified Instances         701               78.6756 %
+Incorrectly Classified Instances       190               21.3244 %
+Kappa statistic                          0.5223
+Mean absolute error                      0.2747
+Root mean squared error                  0.3963
+Relative absolute error                 58.0597 %
+Root relative squared error             81.4881 %
+Total Number of Instances              891     
+
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0,920    0,427    0,776      0,920    0,842      0,540    0,838     0,869     tidak
+                 0,573    0,080    0,817      0,573    0,674      0,540    0,838     0,757     ya
+Weighted Avg.    0,787    0,294    0,791      0,787    0,777      0,540    0,838     0,826     
+
+
+=== Confusion Matrix ===
+
+   a   b   <-- classified as
+ 505  44 |   a = tidak
+ 146 196 |   b = ya
+
+Time taken to perform cross-validation: 0.04 seconds
+
+
+=== Stratified cross-validation ===
+
+Correctly Classified Instances         697               78.2267 %
+Incorrectly Classified Instances       194               21.7733 %
+Kappa statistic                          0.5123
+Mean absolute error                      0.279 
+Root mean squared error                  0.4014
+Relative absolute error                 58.9779 %
+Root relative squared error             82.5313 %
+Total Number of Instances              891     
+
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0,916    0,433    0,773      0,916    0,838      0,530    0,828     0,857     tidak
+                 0,567    0,084    0,808      0,567    0,667      0,530    0,828     0,738     ya
+Weighted Avg.    0,782    0,299    0,786      0,782    0,772      0,530    0,828     0,811     
+
+
+=== Confusion Matrix ===
+
+   a   b   <-- classified as
+ 503  46 |   a = tidak
+ 148 194 |   b = ya
+

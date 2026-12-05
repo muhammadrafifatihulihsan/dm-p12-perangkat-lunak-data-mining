@@ -1,0 +1,107 @@
+
+[OUTPUT 4.1]
+Bentuk data : (891, 15)
+Nilai hilang per kolom:
+age            177
+embarked         2
+deck           688
+embark_town      2
+Sebaran label survived:
+survived
+0    549
+1    342
+
+[OUTPUT 4.1b]
+Kolom: survived, pclass, sex, age, sibsp, parch, fare, embarked, class, who, adult_male, deck, embark_town, alive, alone
+Jumlah kolom: 15
+
+[OUTPUT 4.2]
+Data latih: 712, data uji: 179
+Atribut numerik : ['age', 'sibsp', 'parch', 'fare']
+Atribut kategorikal: ['pclass', 'sex', 'embarked']
+
+[OUTPUT 4.3]
+Bentuk hasil pra-pemrosesan: (712, 12)
+Kolom hasil transformasi:
+num__age
+num__sibsp
+num__parch
+num__fare
+cat__pclass_1
+cat__pclass_2
+cat__pclass_3
+cat__sex_female
+cat__sex_male
+cat__embarked_C
+cat__embarked_Q
+cat__embarked_S
+
+[OUTPUT 4.4]
+        Model        accuracy       precision          recall              f1
+Decision Tree 0.806 +/- 0.040 0.853 +/- 0.042 0.598 +/- 0.103 0.698 +/- 0.079
+  Naive Bayes 0.789 +/- 0.040 0.718 +/- 0.054 0.747 +/- 0.057 0.731 +/- 0.050
+   k-NN (k=5) 0.808 +/- 0.026 0.786 +/- 0.057 0.692 +/- 0.062 0.733 +/- 0.039
+
+[OUTPUT 4.5]
+Confusion matrix data uji:
+[[103   7]
+ [ 31  38]]
+               precision    recall  f1-score   support
+
+tidak selamat      0.769     0.936     0.844       110
+      selamat      0.844     0.551     0.667        69
+
+     accuracy                          0.788       179
+    macro avg      0.807     0.744     0.755       179
+ weighted avg      0.798     0.788     0.776       179
+
+
+[OUTPUT 4.6]
+Prediksi    : [0 1]
+Peluang     : [[0.9 0.1]
+ [0.  1. ]]
+Ukuran berkas model: 7364 byte
+
+[OUTPUT 4.7]
+Akurasi uji tanpa kolom alive: 0.7877
+Akurasi uji dengan kolom alive: 1.0
+Contoh 5 baris kolom alive vs survived:
+alive  survived
+   no         0
+  yes         1
+
+[OUTPUT T1]
+                      percobaan  akurasi  precision  recall     f1
+          Decision Tree depth 4   0.7877     0.8444  0.5507 0.6667
+Depth 4 + class_weight balanced   0.7542     0.6437  0.8116 0.7179
+Depth 6 + class_weight balanced   0.7709     0.6944  0.7246 0.7092
+                    Ambang 0.35   0.7430     0.6292  0.8116 0.7089
+                    Ambang 0.40   0.7430     0.6292  0.8116 0.7089
+                    Ambang 0.50   0.7542     0.6437  0.8116 0.7179
+
+[OUTPUT T2]
+10-fold cross-validation pada seluruh 891 baris
+        Model        accuracy       precision          recall              f1
+Decision Tree 0.805 +/- 0.029 0.819 +/- 0.066 0.641 +/- 0.099 0.712 +/- 0.057
+  Naive Bayes 0.783 +/- 0.035 0.713 +/- 0.054 0.737 +/- 0.059 0.723 +/- 0.043
+   k-NN (k=5) 0.810 +/- 0.026 0.777 +/- 0.046 0.714 +/- 0.055 0.742 +/- 0.037
+
+[OUTPUT T4]
+      kolom kelompok                                               alasan
+   survived    label label yang diprediksi, tidak dipakai sebagai atribut
+     pclass    layak               kelas tiket, tersedia sebelum kejadian
+        sex    layak             jenis kelamin, tersedia sebelum kejadian
+        age    layak                  usia, 177 nilai hilang diisi median
+      sibsp    layak                         jumlah saudara atau pasangan
+      parch    layak                           jumlah orang tua atau anak
+       fare    layak                                          harga tiket
+   embarked    layak              pelabuhan keberangkatan, 2 nilai hilang
+      class duplikat                     salinan pclass dalam bentuk teks
+        who duplikat                                  turunan sex dan age
+ adult_male duplikat                                  turunan sex dan age
+       deck   hilang                       688 dari 891 kosong, 77 persen
+embark_town duplikat                                     salinan embarked
+      alive    bocor            label survived ditulis ulang sebagai teks
+      alone duplikat                              turunan sibsp dan parch
+
+[OUTPUT selesai]

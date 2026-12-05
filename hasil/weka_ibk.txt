@@ -1,0 +1,86 @@
+
+Options: -F weka.filters.unsupervised.attribute.ReplaceMissingValues -W weka.classifiers.lazy.IBk 
+
+=== Classifier model (full training set) ===
+
+FilteredClassifier using weka.classifiers.lazy.IBk -K 1 -W 0 -A "weka.core.neighboursearch.LinearNNSearch -A \"weka.core.EuclideanDistance -R first-last\"" on data filtered through weka.filters.unsupervised.attribute.ReplaceMissingValues 
+
+Filtered Header
+@relation titanic-weka.filters.unsupervised.attribute.ReplaceMissingValues
+
+@attribute pclass {kelas1,kelas2,kelas3}
+@attribute sex {female,male}
+@attribute age numeric
+@attribute sibsp numeric
+@attribute parch numeric
+@attribute fare numeric
+@attribute embarked {C,Q,S}
+@attribute survived {tidak,ya}
+
+@data
+
+
+Classifier Model
+IB1 instance-based classifier
+using 1 nearest neighbour(s) for classification
+
+
+Time taken to build model: 0.15 seconds
+
+Time taken to test model on training data: 0.05 seconds
+
+=== Error on training data ===
+
+Correctly Classified Instances         875               98.2043 %
+Incorrectly Classified Instances        16                1.7957 %
+Kappa statistic                          0.9618
+Mean absolute error                      0.0225
+Root mean squared error                  0.1038
+Relative absolute error                  4.7583 %
+Root relative squared error             21.3542 %
+Total Number of Instances              891     
+
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0,996    0,041    0,975      0,996    0,986      0,962    0,999     0,999     tidak
+                 0,959    0,004    0,994      0,959    0,976      0,962    0,999     0,998     ya
+Weighted Avg.    0,982    0,027    0,982      0,982    0,982      0,962    0,999     0,999     
+
+
+=== Confusion Matrix ===
+
+   a   b   <-- classified as
+ 547   2 |   a = tidak
+  14 328 |   b = ya
+
+Time taken to perform cross-validation: 0.06 seconds
+
+
+=== Stratified cross-validation ===
+
+Correctly Classified Instances         684               76.7677 %
+Incorrectly Classified Instances       207               23.2323 %
+Kappa statistic                          0.5097
+Mean absolute error                      0.2442
+Root mean squared error                  0.4828
+Relative absolute error                 51.6271 %
+Root relative squared error             99.2758 %
+Total Number of Instances              891     
+
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0,809    0,298    0,813      0,809    0,811      0,510    0,766     0,802     tidak
+                 0,702    0,191    0,696      0,702    0,699      0,510    0,766     0,615     ya
+Weighted Avg.    0,768    0,257    0,768      0,768    0,768      0,510    0,766     0,730     
+
+
+=== Confusion Matrix ===
+
+   a   b   <-- classified as
+ 444 105 |   a = tidak
+ 102 240 |   b = ya
+
