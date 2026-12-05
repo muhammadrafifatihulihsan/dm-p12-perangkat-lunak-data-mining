@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+titanic_weka.arff
+*.model
