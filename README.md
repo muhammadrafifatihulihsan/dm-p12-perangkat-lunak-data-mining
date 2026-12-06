@@ -52,9 +52,18 @@ Confusion matrix data uji dalam urutan baris aktual dan kolom prediksi: [103, 7]
 - k-NN Python unggul 4,2 poin atas IBk karena standardisasi z-score, sedangkan Weka mengukur jarak memakai rentang atribut sehingga `fare` yang bernilai besar mendominasi.
 - Memberi bobot kelas menaikkan recall kelas selamat dari 0,551 menjadi 0,812, dengan biaya presisi turun dari 0,844 menjadi 0,644.
 
+
+## Hasil RapidMiner AI Studio
+
+Proses `rapidminer/proses_titanic.rmp` dijalankan pada AI Studio 2609 dengan pembagian 70/30
+bertingkat dan imputasi di cabang pelatihan. Panel Results memberi akurasi 78,19 persen, presisi
+kelas ya 97,87 persen, recall kelas ya 46,00 persen, dan F-measure 62,16 persen pada 266 baris uji.
+Angka ini 3,0 poin di bawah J48 karena validasinya satu pembagian, bukan 10 lipatan, dan karena
+Replace Missing Values mengisi rata-rata, bukan median.
+
 ## Batasan
 
-Data hanya 891 baris dan 342 di antaranya selamat, sehingga selisih beberapa kasus sudah menggeser recall dua sampai tiga poin. Percobaan memakai satu pembagian data dengan satu seed. Bagian RapidMiner tidak disertakan karena aplikasinya tidak terpasang pada komputer pengujian.
+Data hanya 891 baris dan 342 di antaranya selamat, sehingga selisih beberapa kasus sudah menggeser recall dua sampai tiga poin. Percobaan memakai satu pembagian data dengan satu seed. RapidMiner diuji dengan satu pembagian 70/30 karena operator Cross Validation tidak tersedia pada edisi yang terpasang.
 
 ## Isi repositori
 

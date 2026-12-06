@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<process version="12.2.2">
+  <context>
+    <input/>
+    <output/>
+    <macros/>
+  </context>
+  <operator activated="true" class="process" compatibility="12.2.2" expanded="true" name="Process">
+    <parameter key="logverbosity" value="init"/>
+    <parameter key="random_seed" value="2001"/>
+    <parameter key="send_mail" value="never"/>
+    <parameter key="process_duration_for_mail" value="30"/>
+    <parameter key="encoding" value="UTF-8"/>
+    <process expanded="true">
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" height="68" name="Read CSV" width="90" x="112" y="240">
+        <parameter key="csv_file" value="C:/Users/Pongo/Desktop/kuliah/Semester 5/Data Mining/12/dump/titanic_weka.csv"/>
+        <parameter key="column_separators" value=","/>
+        <parameter key="first_row_as_names" value="true"/>
+        <parameter key="encoding" value="UTF-8"/>
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" height="82" name="Set Role" width="90" x="246" y="240">
+        <parameter key="attribute_name" value="survived"/>
+        <parameter key="target_role" value="label"/>
+      </operator>
+      <operator activated="true" class="split_data" compatibility="12.2.2" expanded="true" height="94" name="Split Data" width="90" x="380" y="240">
+        <parameter key="partitions" value="0.7, 0.3"/>
+        <parameter key="sampling_type" value="stratified sampling"/>
+        <parameter key="use_local_random_seed" value="true"/>
+        <parameter key="local_random_seed" value="42"/>
+      </operator>
+      <operator activated="true" class="replace_missing_values" compatibility="12.2.2" expanded="true" height="94" name="Replace Missing Values" width="90" x="514" y="120"/>
+      <operator activated="true" class="decision_tree" compatibility="12.2.2" expanded="true" height="124" name="Decision Tree" width="90" x="648" y="120">
+        <parameter key="maximal_depth" value="4"/>
+        <parameter key="criterion" value="gain_ratio"/>
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" height="82" name="Apply Model" width="90" x="782" y="240"/>
+      <operator activated="true" class="performance_binominal_classification" compatibility="12.2.2" expanded="true" height="82" name="Performance" width="90" x="916" y="240">
+        <parameter key="main_criterion" value="accuracy"/>
+        <parameter key="accuracy" value="true"/>
+        <parameter key="precision" value="true"/>
+        <parameter key="recall" value="true"/>
+        <parameter key="f_measure" value="true"/>
+      </operator>
+      <connect from_op="Read CSV" from_port="output" to_op="Set Role" to_port="example set input"/>
+      <connect from_op="Set Role" from_port="example set output" to_op="Split Data" to_port="example set"/>
+      <connect from_op="Split Data" from_port="partition 1" to_op="Replace Missing Values" to_port="example set input"/>
+      <connect from_op="Replace Missing Values" from_port="example set output" to_op="Decision Tree" to_port="training set"/>
+      <connect from_op="Decision Tree" from_port="model" to_op="Apply Model" to_port="model"/>
+      <connect from_op="Split Data" from_port="partition 2" to_op="Apply Model" to_port="unlabelled data"/>
+      <connect from_op="Apply Model" from_port="labelled data" to_op="Performance" to_port="labelled data"/>
+      <connect from_op="Performance" from_port="performance" to_port="result 1"/>
+      <portSpacing port="source_input 1" spacing="0"/>
+      <portSpacing port="sink_result 1" spacing="0"/>
+    </process>
+  </operator>
+</process>
